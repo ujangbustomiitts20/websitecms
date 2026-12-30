@@ -1,0 +1,24 @@
+services:
+  cms-app:
+    build: .
+    container_name: situskampus-cms
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      DATABASE_PATH: /app/storage/database/cms.sqlite
+      STORAGE_DIR: /app/storage
+    volumes:
+      - cms_storage:/app/storage
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:3000/api/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+volumes:
+  cms_storage:
